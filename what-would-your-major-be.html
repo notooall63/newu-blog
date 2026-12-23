@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Two questions. Sixty seconds. If you could study anything for free and be certified in it, what would it be? And if you could create your own post-secondary major, what would it be?"
+    />
+    <link rel="icon" href="data:," />
+    <title>What Would Your Major Be? — NewU Institute</title>
+    <style>
+      :root {
+        --navy-deep: #0b1a33;
+        --navy: #173a6b;
+        --paper: #f7f3ea;
+        --paper-dim: #efe8d8;
+        --ink: #1c2433;
+        --blue: #2f7fe0;
+        --blue-bright: #6aa9ec;
+        --burgundy: #6e1423;
+        --burgundy-deep: #57101c;
+        --gold: #c9a227;
+        --gold-soft: #e3c766;
+        --on-navy: #f2f5fa;
+        --on-navy-dim: #b9c8de;
+        --serif: Georgia, "Times New Roman", Times, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { -webkit-text-size-adjust: 100%; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: var(--sans);
+        color: var(--on-navy);
+        background:
+          radial-gradient(1100px 520px at 50% -180px, rgba(47, 127, 224, 0.35), rgba(47, 127, 224, 0) 65%),
+          linear-gradient(168deg, var(--navy-deep) 0%, var(--navy) 100%);
+        background-attachment: fixed;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      .wrap {
+        width: min(760px, 100% - 40px);
+        margin: 0 auto;
+        padding: 40px 0 48px;
+      }
+
+      /* ---------- Brand header ---------- */
+      .brand { text-align: center; }
+      .brand-name {
+        font-family: var(--serif);
+        font-size: clamp(30px, 7vw, 42px);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        margin: 0;
+        color: #fff;
+      }
+      .brand-name .u { color: var(--blue-bright); }
+      .brand-rule {
+        width: 132px;
+        height: 3px;
+        margin: 14px auto 0;
+        background: var(--blue);
+        border-radius: 2px;
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(30px, 7.4vw, 46px);
+        line-height: 1.14;
+        text-align: center;
+        margin: 30px 0 0;
+        text-wrap: balance;
+      }
+      .sub {
+        text-align: center;
+        color: var(--on-navy-dim);
+        font-size: 16.5px;
+        line-height: 1.55;
+        margin: 14px auto 0;
+        max-width: 34em;
+        text-wrap: balance;
+      }
+
+      /* ---------- Progress ---------- */
+      .progress {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 34px 0 16px;
+      }
+      .progress .dot {
+        width: 34px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(185, 200, 222, 0.3);
+        transition: background 0.3s ease;
+      }
+      .progress .dot.on { background: var(--gold); }
+      .progress-label {
+        font-size: 12.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--on-navy-dim);
+        margin-left: 6px;
+      }
+
+      /* ---------- Panels ---------- */
+      .panel {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 18px;
+        padding: clamp(24px, 5.5vw, 40px);
+        box-shadow: 0 24px 60px rgba(2, 8, 20, 0.45);
+      }
+      .panel[hidden] { display: none; }
+
+      .question {
+        font-family: var(--serif);
+        font-size: clamp(23px, 5.6vw, 31px);
+        line-height: 1.3;
+        font-weight: 700;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .question .free { color: var(--burgundy); font-style: italic; }
+
+      .field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin: 26px 0 8px;
+      }
+      .answer-input {
+        width: 100%;
+        font-family: var(--serif);
+        font-size: 20px;
+        color: var(--ink);
+        background: #fffdf7;
+        border: 2px solid #d8cfb8;
+        border-radius: 12px;
+        padding: 15px 16px;
+        min-height: 58px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .answer-input::placeholder { color: #a39a83; font-style: italic; }
+      .answer-input:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(47, 127, 224, 0.18);
+      }
+
+      .chips-label {
+        font-size: 13.5px;
+        color: #6b7280;
+        margin: 22px 0 10px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+      .chip {
+        font-family: var(--sans);
+        font-size: 15px;
+        font-weight: 550;
+        color: var(--navy);
+        background: #fffdf7;
+        border: 1.5px solid #cfc4a6;
+        border-radius: 999px;
+        padding: 10px 17px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .chip:hover { border-color: var(--gold); }
+      .chip[aria-pressed="true"] {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: #fff;
+      }
+      .chip:focus-visible, button:focus-visible, a:focus-visible {
+        outline: 3px solid var(--blue-bright);
+        outline-offset: 2px;
+      }
+
+      .nav-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .btn {
+        font-family: var(--sans);
+        font-size: 16.5px;
+        font-weight: 650;
+        border-radius: 12px;
+        padding: 15px 26px;
+        min-height: 54px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-next {
+        flex: 1;
+        background: var(--burgundy);
+        color: #fff;
+      }
+      .btn-next:hover:not(:disabled) { background: var(--burgundy-deep); }
+      .btn-next:disabled { opacity: 0.38; cursor: not-allowed; }
+      .btn-back {
+        background: transparent;
+        border-color: #cfc4a6;
+        color: var(--navy);
+      }
+      .btn-back:hover { border-color: var(--gold); }
+
+      /* ---------- Reveal: certificate card ---------- */
+      .reveal-head {
+        font-family: var(--serif);
+        font-size: clamp(24px, 6vw, 32px);
+        text-align: center;
+        margin: 4px 0 22px;
+        text-wrap: balance;
+      }
+
+      .cert {
+        position: relative;
+        background: var(--paper);
+        color: var(--ink);
+        border: 3px solid var(--gold);
+        outline: 1.5px solid var(--gold);
+        outline-offset: -11px;
+        border-radius: 6px;
+        padding: clamp(30px, 6vw, 48px) clamp(22px, 6vw, 52px) clamp(28px, 5vw, 42px);
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(2, 8, 20, 0.45);
+      }
+
+      .seal { width: 104px; height: 104px; margin: 0 auto 6px; display: block; }
+      .seal .ring-text {
+        font-family: var(--sans);
+        font-size: 8.6px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        fill: #8a6d14;
+      }
+      .seal .seal-u {
+        font-family: var(--serif);
+        font-size: 34px;
+        font-weight: 700;
+        fill: var(--blue);
+      }
+
+      .cert-kicker {
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: #8a6d14;
+        margin: 8px 0 0;
+      }
+      .cert-kicker .u { color: var(--blue); }
+
+      .cert-line-label {
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin: 26px 0 6px;
+      }
+      .cert-answer {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(30px, 8vw, 46px);
+        line-height: 1.16;
+        margin: 0;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+      .cert-answer.long { font-size: clamp(24px, 6.4vw, 34px); }
+      .cert-answer.certified { color: var(--burgundy); }
+      .cert-answer.major { color: var(--navy); }
+
+      .cert-divider {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 28px auto 2px;
+        max-width: 340px;
+        color: var(--gold);
+        font-size: 13px;
+      }
+      .cert-divider::before, .cert-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.65;
+      }
+
+      .cert-footer {
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: #3d4657;
+        margin: 30px auto 0;
+        max-width: 36em;
+        text-wrap: balance;
+      }
+      .cert-footer strong { color: var(--ink); }
+
+      /* ---------- Two doors ---------- */
+      .doors { display: grid; gap: 14px; margin-top: 26px; }
+      @media (min-width: 640px) {
+        .doors { grid-template-columns: 1fr 1fr; }
+      }
+      .door {
+        display: block;
+        text-decoration: none;
+        color: #fff;
+        border-radius: 16px;
+        padding: 22px 22px 20px;
+        min-height: 44px;
+        box-shadow: 0 14px 34px rgba(2, 8, 20, 0.4);
+        transition: transform 0.12s ease, filter 0.12s ease;
+      }
+      .door:hover { filter: brightness(1.12); transform: translateY(-2px); }
+      .door-cert { background: linear-gradient(150deg, #841b2f, var(--burgundy) 60%, var(--burgundy-deep)); }
+      .door-major { background: linear-gradient(150deg, #1f4c8c, var(--navy) 60%, var(--navy-deep)); border: 1.5px solid rgba(106, 169, 236, 0.45); }
+      .door-title {
+        font-family: var(--serif);
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.25;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .door-title .arrow { font-family: var(--sans); font-size: 19px; flex: none; }
+      .door-sub {
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.86);
+        margin: 9px 0 0;
+        overflow-wrap: anywhere;
+      }
+      .door-sub .echo { font-weight: 700; color: #fff; }
+
+      /* ---------- Share row ---------- */
+      .share-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px;
+        margin-top: 22px;
+      }
+      .btn-share {
+        flex: 1 1 180px;
+        background: var(--gold);
+        color: #2a2003;
+      }
+      .btn-share:hover { background: var(--gold-soft); }
+      .btn-ghost {
+        flex: 1 1 140px;
+        background: transparent;
+        border-color: rgba(185, 200, 222, 0.55);
+        color: var(--on-navy);
+      }
+      .btn-ghost:hover { border-color: var(--gold); color: #fff; }
+
+      .status {
+        min-height: 22px;
+        text-align: center;
+        font-size: 14.5px;
+        color: var(--gold-soft);
+        margin: 14px 0 0;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        text-align: center;
+        margin-top: 44px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(185, 200, 222, 0.22);
+        color: var(--on-navy-dim);
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+      footer a {
+        color: var(--blue-bright);
+        font-weight: 650;
+        text-decoration: none;
+        display: inline-block;
+        padding: 6px 2px;
+        min-height: 32px;
+      }
+      footer a:hover { text-decoration: underline; }
+
+      .step-enter { animation: rise 0.38s ease both; }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .step-enter { animation: none; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="brand">
+        <p class="brand-name">New<span class="u">U</span> Institute</p>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </header>
+
+      <h1>Two questions. Sixty seconds.<br />Your major, your way.</h1>
+      <p class="sub">
+        No account, no payment. Answer honestly — there are no wrong answers,
+        only yours.
+      </p>
+
+      <div class="progress" aria-hidden="true">
+        <span class="dot on" id="dot1"></span>
+        <span class="dot" id="dot2"></span>
+        <span class="progress-label" id="progressLabel">Question 1 of 2</span>
+      </div>
+
+      <!-- Question 1 -->
+      <section class="panel" id="step1" aria-labelledby="q1Heading">
+        <h2 class="question" id="q1Heading" tabindex="-1">
+          If you could study anything in the world
+          <span class="free">for free</span> and be certified in it, what
+          would it be?
+        </h2>
+
+        <label class="field-label" for="answer1">Your answer</label>
+        <input
+          class="answer-input"
+          id="answer1"
+          type="text"
+          maxlength="90"
+          autocomplete="off"
+          autocapitalize="words"
+          placeholder="Anything at all…"
+        />
+
+        <p class="chips-label">Or tap one people have really chosen:</p>
+        <div class="chips" id="chips1">
+          <button type="button" class="chip" aria-pressed="false">GTA VI Expert</button>
+          <button type="button" class="chip" aria-pressed="false">Korean Shaved Ice</button>
+          <button type="button" class="chip" aria-pressed="false">Motorcycle Repair</button>
+          <button type="button" class="chip" aria-pressed="false">Spanish</button>
+          <button type="button" class="chip" aria-pressed="false">Watercolor Painting</button>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn btn-next" id="next1" disabled>Next&nbsp;→</button>
+        </div>
+      </section>
+
+      <!-- Question 2 -->
+      <section class="panel" id="step2" aria-labelledby="q2Heading" hidden>
+        <h2 class="question" id="q2Heading" tabindex="-1">
+          If you could create your own post-secondary major, what would it be?
+        </h2>
+
+        <label class="field-label" for="answer2">Your major</label>
+        <input
+          class="answer-input"
+          id="answer2"
+          type="text"
+          maxlength="90"
+          autocomplete="off"
+          autocapitalize="words"
+          placeholder="Name your major…"
+        />
+
+        <p class="chips-label">Or tap one to start from:</p>
+        <div class="chips" id="chips2">
+          <button type="button" class="chip" aria-pressed="false">Sports Medicine</button>
+          <button type="button" class="chip" aria-pressed="false">Accounting</button>
+          <button type="button" class="chip" aria-pressed="false">Game Design</button>
+          <button type="button" class="chip" aria-pressed="false">Small Business Ownership</button>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn btn-back" id="back2">←&nbsp;Back</button>
+          <button type="button" class="btn btn-next" id="next2" disabled>See my card&nbsp;→</button>
+        </div>
+      </section>
+
+      <!-- Reveal -->
+      <section id="step3" aria-labelledby="revealHeading" hidden>
+        <h2 class="reveal-head" id="revealHeading" tabindex="-1">Here&rsquo;s yours.</h2>
+
+        <div class="cert" id="certCard">
+          <svg class="seal" viewBox="0 0 120 120" role="img"
+               aria-label="Seal reading: Integrity, Verifiability, Excelsior">
+            <defs>
+              <path id="sealTop" d="M 16,60 A 44,44 0 0 1 104,60" />
+              <path id="sealBottom" d="M 16,60 A 44,44 0 0 0 104,60" />
+            </defs>
+            <circle cx="60" cy="60" r="57" fill="none" stroke="#c9a227" stroke-width="2" />
+            <circle cx="60" cy="60" r="33" fill="none" stroke="#c9a227" stroke-width="1.2" />
+            <text class="ring-text" text-anchor="middle">
+              <textPath href="#sealTop" startOffset="50%" textLength="128" lengthAdjust="spacingAndGlyphs">INTEGRITY · VERIFIABILITY</textPath>
+            </text>
+            <text class="ring-text" text-anchor="middle">
+              <textPath href="#sealBottom" startOffset="50%" textLength="104" lengthAdjust="spacingAndGlyphs">· EXCELSIOR ·</textPath>
+            </text>
+            <text class="seal-u" x="60" y="73" text-anchor="middle">U</text>
+          </svg>
+
+          <p class="cert-kicker">New<span class="u">U</span> Institute</p>
+
+          <p class="cert-line-label">Certified in</p>
+          <p class="cert-answer certified" id="certAnswer1"></p>
+
+          <div class="cert-divider" aria-hidden="true">✦</div>
+
+          <p class="cert-line-label">On the way to a major in</p>
+          <p class="cert-answer major" id="certAnswer2"></p>
+
+          <p class="cert-footer">
+            At NewU Institute, this is a real major — 40 courses, a 70/100
+            pass bar, and credentials anyone can verify.
+            <strong>Your work carries its own proof.</strong>
+          </p>
+        </div>
+
+        <div class="doors">
+          <a class="door door-cert" href="https://newu.institute/">
+            <span class="door-title">
+              <span>Start with one certificate — $19.99</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+            <p class="door-sub">
+              Certify <span class="echo" id="doorEcho1"></span> first — one
+              stand-alone certificate, graded to the same 70/100 bar.
+            </p>
+          </a>
+          <a class="door door-major" href="https://newu.institute/">
+            <span class="door-title">
+              <span>Build the whole major</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+            <p class="door-sub">
+              <span class="echo" id="doorEcho2"></span> as a real major —
+              40 courses you help choose, guided into qualifying.
+            </p>
+          </a>
+        </div>
+
+        <div class="share-row">
+          <button type="button" class="btn btn-share" id="downloadBtn">Download my card</button>
+          <button type="button" class="btn btn-ghost" id="shareBtn">Share</button>
+          <button type="button" class="btn btn-ghost" id="againBtn">Answer again</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer>
+        NewU Institute is the original verifiable alternative post-secondary
+        education platform. Learn what you actually want —
+        <a href="https://newu.institute/">Visit NewU.Institute</a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var step1 = document.getElementById("step1");
+        var step2 = document.getElementById("step2");
+        var step3 = document.getElementById("step3");
+        var input1 = document.getElementById("answer1");
+        var input2 = document.getElementById("answer2");
+        var next1 = document.getElementById("next1");
+        var next2 = document.getElementById("next2");
+        var back2 = document.getElementById("back2");
+        var dot1 = document.getElementById("dot1");
+        var dot2 = document.getElementById("dot2");
+        var progressLabel = document.getElementById("progressLabel");
+        var status = document.getElementById("status");
+
+        function trimmed(input) {
+          return input.value.replace(/\s+/g, " ").trim();
+        }
+
+        function syncChips(chipsId, input) {
+          var value = trimmed(input).toLowerCase();
+          var chips = document.querySelectorAll("#" + chipsId + " .chip");
+          chips.forEach(function (chip) {
+            chip.setAttribute(
+              "aria-pressed",
+              chip.textContent.trim().toLowerCase() === value ? "true" : "false"
+            );
+          });
+        }
+
+        function wireStep(input, nextBtn, chipsId) {
+          function update() {
+            nextBtn.disabled = trimmed(input).length === 0;
+            syncChips(chipsId, input);
+          }
+          input.addEventListener("input", update);
+          input.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" && !nextBtn.disabled) {
+              event.preventDefault();
+              nextBtn.click();
+            }
+          });
+          document
+            .querySelectorAll("#" + chipsId + " .chip")
+            .forEach(function (chip) {
+              chip.addEventListener("click", function () {
+                input.value = chip.textContent.trim();
+                update();
+                input.focus();
+              });
+            });
+          update();
+        }
+
+        wireStep(input1, next1, "chips1");
+        wireStep(input2, next2, "chips2");
+
+        function show(step, headingId, label, dot2On) {
+          [step1, step2, step3].forEach(function (s) {
+            s.hidden = s !== step;
+            s.classList.remove("step-enter");
+          });
+          void step.offsetWidth; /* restart the entrance animation */
+          step.classList.add("step-enter");
+          dot1.classList.add("on");
+          dot2.classList.toggle("on", dot2On);
+          progressLabel.textContent = label;
+          var heading = document.getElementById(headingId);
+          if (heading) heading.focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        next1.addEventListener("click", function () {
+          show(step2, "q2Heading", "Question 2 of 2", true);
+        });
+
+        back2.addEventListener("click", function () {
+          show(step1, "q1Heading", "Question 1 of 2", false);
+        });
+
+        function setAnswerText(el, text) {
+          el.textContent = text;
+          el.classList.toggle("long", text.length > 34);
+        }
+
+        next2.addEventListener("click", function () {
+          var a1 = trimmed(input1);
+          var a2 = trimmed(input2);
+          setAnswerText(document.getElementById("certAnswer1"), a1);
+          setAnswerText(document.getElementById("certAnswer2"), a2);
+          document.getElementById("doorEcho1").textContent = a1;
+          document.getElementById("doorEcho2").textContent = a2;
+          status.textContent = "";
+          show(step3, "revealHeading", "Your card", true);
+        });
+
+        document.getElementById("againBtn").addEventListener("click", function () {
+          input1.value = "";
+          input2.value = "";
+          input1.dispatchEvent(new Event("input"));
+          input2.dispatchEvent(new Event("input"));
+          status.textContent = "";
+          show(step1, "q1Heading", "Question 1 of 2", false);
+        });
+
+        /* ---------- Share ---------- */
+        function shareText() {
+          return (
+            "If I could study anything for free and be certified in it: “" +
+            trimmed(input1) +
+            ".” If I could create my own post-secondary major: “" +
+            trimmed(input2) +
+            ".” What would yours be? Your work carries its own proof — NewU Institute"
+          );
+        }
+
+        function copyFallback(text) {
+          function done() {
+            status.textContent = "Copied — paste it anywhere to share.";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              legacyCopy(text, done);
+            });
+          } else {
+            legacyCopy(text, done);
+          }
+        }
+
+        function legacyCopy(text, done) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (e) {
+            status.textContent = text;
+          }
+          document.body.removeChild(ta);
+        }
+
+        document.getElementById("shareBtn").addEventListener("click", function () {
+          var text = shareText();
+          if (navigator.share) {
+            navigator
+              .share({ title: "What Would Your Major Be? — NewU Institute", text: text, url: "https://newu.institute/" })
+              .catch(function (err) {
+                if (err && err.name !== "AbortError") copyFallback(text + " https://newu.institute/");
+              });
+          } else {
+            copyFallback(text + " https://newu.institute/");
+          }
+        });
+
+        /* ---------- Downloadable card (1200 × 630 PNG) ---------- */
+        function wrapLines(ctx, text, maxWidth) {
+          var words = text.split(/\s+/).filter(Boolean);
+          var lines = [];
+          var line = "";
+          words.forEach(function (word) {
+            var trial = line ? line + " " + word : word;
+            if (ctx.measureText(trial).width <= maxWidth || !line) {
+              line = trial;
+            } else {
+              lines.push(line);
+              line = word;
+            }
+          });
+          if (line) lines.push(line);
+          return lines;
+        }
+
+        function fitAnswer(ctx, text, maxWidth, startSize, maxLines) {
+          var size = startSize;
+          var lines = [];
+          while (size > 26) {
+            ctx.font = "700 " + size + "px Georgia, 'Times New Roman', serif";
+            lines = wrapLines(ctx, text, maxWidth);
+            var widest = Math.max.apply(
+              null,
+              lines.map(function (l) { return ctx.measureText(l).width; })
+            );
+            if (lines.length <= maxLines && widest <= maxWidth) break;
+            size -= 4;
+          }
+          ctx.font = "700 " + size + "px Georgia, 'Times New Roman', serif";
+          return { lines: wrapLines(ctx, text, maxWidth), size: size };
+        }
+
+        function drawSeal(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.strokeStyle = "#c9a227";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(cx, cy, r * 0.58, 0, Math.PI * 2); ctx.stroke();
+
+          ctx.fillStyle = "#8a6d14";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          var radius = r * 0.79;
+
+          /* Top arc, reading left to right over the top. */
+          function arcText(text, fontPx, centerAngle, span, flip) {
+            ctx.font = "700 " + fontPx + "px Helvetica, Arial, sans-serif";
+            for (var i = 0; i < text.length; i++) {
+              var t = text.length === 1 ? 0.5 : i / (text.length - 1);
+              var angle = flip
+                ? centerAngle + span / 2 - span * t
+                : centerAngle - span / 2 + span * t;
+              ctx.save();
+              ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+              ctx.rotate(flip ? angle - Math.PI / 2 : angle + Math.PI / 2);
+              ctx.fillText(text[i], 0, 0);
+              ctx.restore();
+            }
+          }
+          arcText("INTEGRITY · VERIFIABILITY", 9, -Math.PI / 2, Math.PI * 0.98, false);
+          /* Bottom arc, kept upright so EXCELSIOR reads left to right. */
+          arcText("· EXCELSIOR ·", 11.5, Math.PI / 2, Math.PI * 0.72, true);
+
+          ctx.fillStyle = "#2f7fe0";
+          ctx.font = "700 " + Math.round(r * 0.72) + "px Georgia, serif";
+          ctx.fillText("U", cx, cy + 2);
+          ctx.restore();
+        }
+
+        function drawCard() {
+          var W = 1200, H = 630;
+          var canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          var ctx = canvas.getContext("2d");
+
+          /* Navy background */
+          var grad = ctx.createLinearGradient(0, 0, W * 0.35, H);
+          grad.addColorStop(0, "#0b1a33");
+          grad.addColorStop(1, "#173a6b");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          /* Paper card with gold double border */
+          var x = 56, y = 44, w = W - 112, h = H - 88;
+          ctx.fillStyle = "#f7f3ea";
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeStyle = "#c9a227";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(x, y, w, h);
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(x + 13, y + 13, w - 26, h - 26);
+
+          var cx = W / 2;
+          var maxText = w - 190;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "alphabetic";
+
+          drawSeal(ctx, cx, y + 82, 52);
+
+          /* Kicker */
+          ctx.fillStyle = "#8a6d14";
+          ctx.font = "700 21px Georgia, serif";
+          try { ctx.letterSpacing = "7px"; } catch (e) { /* older canvas */ }
+          ctx.fillText("NEWU INSTITUTE", cx, y + 172);
+          try { ctx.letterSpacing = "0px"; } catch (e) { /* older canvas */ }
+
+          /* Fit both answers jointly so long answers shrink together and
+             never collide with the footer line. */
+          var startSize = 56;
+          var fitted1, fitted2, blockHeight;
+          do {
+            fitted1 = fitAnswer(ctx, trimmed(input1), maxText, startSize, 2);
+            fitted2 = fitAnswer(ctx, trimmed(input2), maxText, startSize, 2);
+            blockHeight =
+              30 + fitted1.lines.length * fitted1.size * 1.14 + 26 + 34 +
+              30 + fitted2.lines.length * fitted2.size * 1.14;
+            startSize -= 4;
+          } while (blockHeight > 268 && startSize >= 28);
+
+          var cursor = y + 196 + Math.max(0, (268 - blockHeight) / 2);
+
+          function label(text) {
+            ctx.fillStyle = "#6b7280";
+            ctx.font = "600 16px Helvetica, Arial, sans-serif";
+            try { ctx.letterSpacing = "4px"; } catch (e) { /* older canvas */ }
+            ctx.fillText(text, cx, cursor + 16);
+            try { ctx.letterSpacing = "0px"; } catch (e) { /* older canvas */ }
+            cursor += 30;
+          }
+
+          function answer(fitted, color) {
+            ctx.font = "700 " + fitted.size + "px Georgia, 'Times New Roman', serif";
+            ctx.fillStyle = color;
+            var lineHeight = fitted.size * 1.14;
+            fitted.lines.forEach(function (line) {
+              cursor += lineHeight;
+              ctx.fillText(line, cx, cursor);
+            });
+            cursor += 26;
+          }
+
+          label("CERTIFIED IN");
+          answer(fitted1, "#6e1423");
+
+          /* Divider */
+          ctx.strokeStyle = "rgba(201, 162, 39, 0.7)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(cx - 170, cursor - 8);
+          ctx.lineTo(cx - 26, cursor - 8);
+          ctx.moveTo(cx + 26, cursor - 8);
+          ctx.lineTo(cx + 170, cursor - 8);
+          ctx.stroke();
+          ctx.fillStyle = "#c9a227";
+          ctx.font = "16px Georgia, serif";
+          ctx.fillText("✦", cx, cursor - 2);
+          cursor += 34;
+
+          label("ON THE WAY TO A MAJOR IN");
+          answer(fitted2, "#173a6b");
+
+          /* Footer line, pinned near the card's bottom edge */
+          ctx.fillStyle = "#3d4657";
+          ctx.font = "italic 22px Georgia, serif";
+          ctx.fillText(
+            "Your work carries its own proof.  Visit NewU.Institute",
+            cx,
+            y + h - 42
+          );
+
+          return canvas;
+        }
+
+        document.getElementById("downloadBtn").addEventListener("click", function () {
+          var canvas = drawCard();
+          function save(href) {
+            var a = document.createElement("a");
+            a.href = href;
+            a.download = "newu-institute-my-major.png";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            status.textContent = "Your card is downloading — post it anywhere.";
+          }
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (blob) {
+                var url = URL.createObjectURL(blob);
+                save(url);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+              } else {
+                save(canvas.toDataURL("image/png"));
+              }
+            }, "image/png");
+          } else {
+            save(canvas.toDataURL("image/png"));
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
